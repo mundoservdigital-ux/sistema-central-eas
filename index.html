@@ -81,4 +81,18 @@ pushButton.onclick = async () => {
 document.querySelector('header small').textContent =
   'VERSION 5 - NOTIFICACIONES DE PRUEBA';
 
+const campoMonto = document.createElement('input');
+campoMonto.id = 'monto';
+campoMonto.type = 'number';
+campoMonto.min = '1';
+campoMonto.step = '1';
+campoMonto.required = true;
+campoMonto.placeholder = 'Monto en guaranies';
+
+const etiquetaMonto = document.createElement('label');
+etiquetaMonto.htmlFor = 'monto';
+etiquetaMonto.textContent = 'Monto de prueba en guaranies';
+
+$('kind').after(etiquetaMonto, campoMonto);
+
 </script></html>
