@@ -14,4 +14,71 @@ function stopWatch(){watchGeneration++;clearInterval(watchTimer);watchTimer=null
 function beep(){if(!audio||audio.state!=='running')return;try{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=660;g.gain.value=.12;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.22);}catch{}}
 $('sound').onclick=async()=>{try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume();beep();$('sound').textContent='Sonido activado';}catch{$('alerts').textContent='El navegador no permite activar el sonido.';}};
 function startWatch(){stopWatch();const generation=watchGeneration;const session=token;const tick=async()=>{if(watching||!session||session!==token||generation!==watchGeneration)return;watching=true;try{const rows=await api('solicitudes_prueba?select=id,estado');if(session!==token||generation!==watchGeneration)return;const next=new Map(rows.map(r=>[r.id,r.estado]));if(snapshot){let count=0;for(const [id,state] of next){if(current.rol==='admin'&&!snapshot.has(id)&&state==='pendiente')count++;if(current.rol!=='admin'&&snapshot.has(id)&&snapshot.get(id)!==state)count++;}if(count){$('alerts').textContent=current.rol==='admin'?'Nueva solicitud de prueba: '+count:'Tu solicitud de prueba cambió de estado.';beep();await loadRequests();}else if(next.size!==snapshot.size||[...next].some(([id,state])=>snapshot.get(id)!==state)){await loadRequests();}}if(session!==token||generation!==watchGeneration)return;snapshot=next;$('liveStatus').textContent='Avisos activos · revisión cada 10 segundos';}catch(e){if(session===token&&generation===watchGeneration)$('liveStatus').textContent='Avisos interrumpidos: '+e.message;}finally{if(generation===watchGeneration)watching=false;}};tick();watchTimer=setInterval(tick,10000);}
+const pushButton = document.createElement('button');
+pushButton.textContent = 'Activar notificaciones';
+$('sound').after(pushButton);
+
+const vapidKey = 'BFvPSr499cQigfKpMZYSlGS8m0pUZkjAQsBHWni-YiWQCzfgetRTIAc7eExuFDdAl5MGH-axG0TmkXZtX2vcDh0';
+
+pushButton.onclick = async () => {
+  pushButton.disabled = true;
+
+  try {
+    if (!current || current.rol !== 'admin') {
+      throw Error('Disponible para administradores.');
+    }
+
+    if (!('serviceWorker' in navigator) ||
+        !('PushManager' in window)) {
+      throw Error('Navegador no compatible.');
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== 'granted') {
+      throw Error('Permiso no concedido.');
+    }
+
+    await navigator.serviceWorker.register('./sw.js');
+
+    const reg = await navigator.serviceWorker.ready;
+
+    const base64 = vapidKey.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+    const bytes = Uint8Array.from(atob(padded), c => c.charCodeAt(0));
+
+    let sub = await reg.pushManager.getSubscription();
+
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: bytes
+      });
+    }
+
+    await api('push_subscriptions?on_conflict=user_id,endpoint', {
+      method: 'POST',
+      headers: {
+        Prefer: 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify({
+        user_id: current.id,
+        endpoint: sub.endpoint,
+        subscription: sub.toJSON()
+      })
+    });
+
+    pushButton.textContent = 'Notificaciones registradas';
+    $('alerts').textContent = 'Dispositivo registrado correctamente.';
+
+  } catch (e) {
+    $('alerts').textContent = e.message;
+  } finally {
+    pushButton.disabled = false;
+  }
+};
+
+document.querySelector('header small').textContent =
+  'VERSION 5 - NOTIFICACIONES DE PRUEBA';
+
 </script></html>
