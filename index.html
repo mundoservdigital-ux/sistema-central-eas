@@ -81,4 +81,55 @@ pushButton.onclick = async () => {
 document.querySelector('header small').textContent =
   'VERSION 5 - NOTIFICACIONES DE PRUEBA';
 
+const montoLabel = document.createElement('label');
+montoLabel.htmlFor = 'monto';
+montoLabel.textContent = 'Monto de prueba en guaranies';
+
+const montoInput = document.createElement('input');
+montoInput.id = 'monto';
+montoInput.type = 'number';
+montoInput.min = '1';
+montoInput.step = '1';
+montoInput.required = true;
+montoInput.placeholder = 'Ejemplo: 10000';
+
+$('kind').after(montoLabel, montoInput);
+
+const apiOriginal = api;
+
+api = async function(path, options = {}) {
+  if (path === 'solicitudes_prueba' &&
+      options.method === 'POST') {
+
+    const monto = Number(montoInput.value);
+    const tipo = $('kind').value.toLowerCase();
+
+    if (!Number.isSafeInteger(monto) || monto <= 0) {
+      throw Error('Ingresa un monto valido.');
+    }
+
+    if (!['carga', 'retiro'].includes(tipo)) {
+      throw Error('Tipo de operacion invalido.');
+    }
+
+    const datos = JSON.parse(options.body);
+    datos.monto = monto;
+    datos.tipo = tipo;
+    datos.detalle = tipo.toUpperCase() +
+      ' - ' + monto.toLocaleString('es-PY') +
+      ' Gs. (PRUEBA): ' + $('detail').value.trim();
+
+    const resultado = await apiOriginal(path, {
+      ...options,
+      body: JSON.stringify(datos)
+    });
+
+    montoInput.value = '';
+    return resultado;
+  }
+
+  return apiOriginal(path, options);
+};
+
 </script></html>
+
