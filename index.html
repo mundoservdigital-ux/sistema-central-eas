@@ -95,40 +95,101 @@ montoInput.placeholder = 'Ejemplo: 10000';
 
 $('kind').after(montoLabel, montoInput);
 
-const apiOriginal = api;
+$('request').onsubmit = async function(e) {
+  e.preventDefault();
 
-api = async function(path, options = {}) {
-  if (path === 'solicitudes_prueba' &&
-      options.method === 'POST') {
+  const boton = e.target.querySelector('button');
+  boton.disabled = true;
 
-    const monto = Number(montoInput.value);
+  try {
+    if (!current || current.rol === 'admin') {
+      throw Error('Acceso no permitido.');
+    }
+
+    const monto = Number($('monto').value);
     const tipo = $('kind').value.toLowerCase();
 
     if (!Number.isSafeInteger(monto) || monto <= 0) {
-      throw Error('Ingresa un monto valido.');
+      throw Error('Monto invalido.');
     }
 
     if (!['carga', 'retiro'].includes(tipo)) {
-      throw Error('Tipo de operacion invalido.');
+      throw Error('Tipo invalido.');
     }
 
-    const datos = JSON.parse(options.body);
-    datos.monto = monto;
-    datos.tipo = tipo;
-    datos.detalle = tipo.toUpperCase() +
-      ' - ' + monto.toLocaleString('es-PY') +
-      ' Gs. (PRUEBA): ' + $('detail').value.trim();
+    const file = $('receipt').files[0];
+    let comprobante = null;
 
-    const resultado = await apiOriginal(path, {
-      ...options,
-      body: JSON.stringify(datos)
-    });
+    if (file) {
+      const ext = {
+        'image/jpeg': 'jpg',
+        'image/png': 'png',
+        'image/webp': 'webp'
+      }[file.type];
 
-    montoInput.value = '';
-    return resultado;
+      if (!ext  file.size > 5242880  !file.size) {
+        throw Error('Imagen invalida.');
+      }
+
+      comprobante = current.id + '/' +
+        crypto.randomUUID() + '.' + ext;
+
+      const subida = await fetch(
+        url + '/storage/v1/object/comprobantes-prueba/' + comprobante,
+        {
+          method: 'POST',
+          headers: {
+            apikey: key,
+            Authorization: 'Bearer ' + token,
+            'Content-Type': file.type
+          },
+          body: file
+        }
+      );
+
+      if (!subida.ok) {
+        throw Error('Error al subir imagen.');
+      }
+    }
+
+    const respuesta = await fetch(
+      url + '/rest/v1/solicitudes_prueba',
+      {
+        method: 'POST',
+        headers: {
+          apikey: key,
+          Authorization: 'Bearer ' + token,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({
+          cliente_id: current.id,
+          tipo: tipo,
+          monto: monto,
+          detalle: tipo + ' - ' + monto +
+            ' Gs. (PRUEBA): ' + $('detail').value.trim(),
+          estado: 'pendiente',
+          comprobante: comprobante
+        })
+      }
+    );
+
+    if (!respuesta.ok) {
+      throw Error(await respuesta.text());
+    }
+
+    $('monto').value = '';
+    $('detail').value = '';
+    $('receipt').value = '';
+
+    alert('Solicitud de prueba registrada.');
+    await loadRequests();
+
+  } catch (error) {
+    alert('ERROR: ' + error.message);
+  } finally {
+    boton.disabled = false;
   }
-
-  return apiOriginal(path, options);
 };
 
 </script></html>
