@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistema Central EAS</title><style>body{margin:0;background:#101010;color:#f7f0df;font:16px Arial}header{text-align:center;padding:24px;background:#090909;border-bottom:1px solid #80652c;color:#e7c46e}main{max-width:600px;margin:20px auto;padding:14px}section{background:#1c1c1c;border:1px solid #59451e;border-radius:14px;padding:20px}label{display:block;margin:14px 0 6px;color:#e7c46e}input{width:100%;box-sizing:border-box;padding:14px;background:#101010;color:white;border:1px solid #65532e;border-radius:8px}button{padding:14px;margin-top:15px;border:0;border-radius:8px;background:#d8b45e;color:#17120a;font-weight:bold}h2{color:#e7c46e}p{line-height:1.5} [hidden]{display:none!important}select{width:100%;padding:12px;background:#101010;color:white;border:1px solid #65532e;border-radius:8px}#requests section{margin-top:12px;padding:12px}#requests button{margin-right:8px}button:disabled{opacity:.5}</style><header><b>✦ MUNDO SERVICIO DIGITAL ✦</b><h1>SISTEMA CENTRAL EAS</h1><small>VERSIÓN 4 · AVISOS DE PRUEBA</small></header><main><section id="login"><h2 id="loginHeading">Ingresar</h2><form id="form"><label for="usuario">Usuario</label><input id="usuario" required autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]+" maxlength="40"><label for="pass">Contraseña</label><input id="pass" type="password" required autocomplete="current-password"><button id="go">Ingresar</button></form><p id="msg" role="status"></p></section><section id="portal" hidden><h2 id="heading"></h2><p id="welcome"></p><div id="profiles"></div><hr><form id="request" hidden><label for="kind">Tipo de solicitud</label><select id="kind"><option>Carga</option><option>Retiro</option></select><label for="monto">Monto en guaraníes</label><input id="monto" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" required><label for="detail">Detalle de la solicitud</label><input id="detail" required maxlength="200"><label for="receipt">Comprobante (opcional, máximo 5 MB)</label><input id="receipt" type="file" accept="image/jpeg,image/png,image/webp"><button>Registrar solicitud</button></form><h2>Movimientos registrados en EAS</h2><div id="clientFilter" hidden><label for="historyClient">Cliente</label><select id="historyClient"></select></div><p id="balance" role="status"></p><h2>Historial de solicitudes</h2><p id="liveStatus" role="status">Conectando avisos…</p><button id="sound" type="button">Activar sonido</button><p id="alerts" role="alert" style="color:#e7c46e"></p><button id="refresh">Actualizar lista</button><p id="notice" role="status"></p><div id="requests"></div><button id="exit">Salir</button></section><p>Piloto manual de Fortuna. Consultá el saldo disponible en Fortuna. Procesá cada operación allí antes de aprobarla en EAS.</p></main><script>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistema Central EAS</title><style>body{margin:0;background:#101010;color:#f7f0df;font:16px Arial}header{text-align:center;padding:24px;background:#090909;border-bottom:1px solid #80652c;color:#e7c46e}main{max-width:600px;margin:20px auto;padding:14px}section{background:#1c1c1c;border:1px solid #59451e;border-radius:14px;padding:20px}label{display:block;margin:14px 0 6px;color:#e7c46e}input{width:100%;box-sizing:border-box;padding:14px;background:#101010;color:white;border:1px solid #65532e;border-radius:8px}button{padding:14px;margin-top:15px;border:0;border-radius:8px;background:#d8b45e;color:#17120a;font-weight:bold}h2{color:#e7c46e}p{line-height:1.5} [hidden]{display:none!important}select{width:100%;padding:12px;background:#101010;color:white;border:1px solid #65532e;border-radius:8px}#requests section{margin-top:12px;padding:12px}#requests button{margin-right:8px}button:disabled{opacity:.5}</style><header><b>✦ MUNDO SERVICIO DIGITAL ✦</b><h1>SISTEMA CENTRAL EAS</h1><small>VERSIÓN 4 · AVISOS DE PRUEBA</small></header><main><section id="login"><h2 id="loginHeading">Ingresar</h2><form id="form"><label for="usuario">Usuario</label><input id="usuario" required autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]+" maxlength="40"><label for="pass">Contraseña</label><input id="pass" type="password" required autocomplete="current-password"><button id="go">Ingresar</button></form><p id="msg" role="status"></p></section><section id="portal" hidden><h2 id="heading"></h2><p id="welcome"></p><div id="profiles"></div><hr><form id="request" hidden><label for="kind">Tipo de solicitud</label><select id="kind"><option>Carga</option><option>Retiro</option></select><label for="monto">Monto en guaraníes</label><input id="monto" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" required><label for="detail">Detalle de la solicitud</label><input id="detail" required maxlength="200"><label for="receipt">Comprobante (opcional, máximo 5 MB)</label><input id="receipt" type="file" accept="image/jpeg,image/png,image/webp"><button>Registrar solicitud</button></form><h2>Movimientos registrados en EAS</h2><div id="clientFilter" hidden><label for="historyClient">Cliente</label><select id="historyClient"></select></div><p id="balance" role="status"></p><h2>Saldo verificado en Fortuna</h2><p id="fortunaBalance" role="status"></p><form id="fortunaBalanceForm" hidden><label for="fortunaAmount">Saldo observado en Fortuna (Gs.)</label><input id="fortunaAmount" type="number" inputmode="numeric" min="0" max="9007199254740991" step="1" required><button type="submit">Registrar saldo verificado</button></form><h2>Historial de solicitudes</h2><p id="liveStatus" role="status">Conectando avisos…</p><button id="sound" type="button">Activar sonido</button><p id="alerts" role="alert" style="color:#e7c46e"></p><button id="refresh">Actualizar lista</button><p id="notice" role="status"></p><div id="requests"></div><button id="exit">Salir</button></section><p>Piloto manual de Fortuna. Consultá el saldo disponible en Fortuna. Procesá cada operación allí antes de aprobarla en EAS.</p></main><script>
 const url='https://pylnuumggtdsynrerncj.supabase.co',key='sb_publishable_2br7VtIcnFB81PYovaCBMQ_o7UNLgHH';
 const $ = id => document.getElementById(id);
 const entrada = new URLSearchParams(location.search).get('acceso');
@@ -27,7 +27,61 @@ function saldoAprobado(rows) {
   return saldo;
 }
 
-$('historyClient').onchange = () => loadRequests();
+$('historyClient').onchange = () => {
+  $('fortunaBalanceForm').reset();
+  loadRequests();
+};
+
+async function loadFortunaBalance() {
+  const session = token;
+  const cliente = current?.rol === 'admin' ? $('historyClient').value : current?.id;
+  const saldo = $('fortunaBalance');
+  $('fortunaBalanceForm').hidden = current?.rol !== 'admin' || !cliente;
+  if (!cliente) {
+    saldo.textContent = 'Seleccioná un cliente para consultar o registrar su saldo.';
+    return;
+  }
+  saldo.textContent = 'Consultando saldo verificado…';
+  const sigueEnPantalla = () => session === token &&
+    (current?.rol !== 'admin' || cliente === $('historyClient').value);
+  try {
+    const [registro] = await api('saldos_verificados_fortuna?select=monto::text,registrado_en&cliente_id=eq.' +
+      encodeURIComponent(cliente) + '&order=id.desc&limit=1');
+    if (!sigueEnPantalla()) return;
+    saldo.textContent = registro
+      ? guaranies.format(BigInt(registro.monto)) + ' Gs. · Verificado el ' + fechaSolicitud.format(new Date(registro.registrado_en))
+      : 'Todavía no hay un saldo verificado en Fortuna.';
+  } catch (error) {
+    if (sigueEnPantalla()) saldo.textContent = error.message;
+  }
+}
+
+$('fortunaBalanceForm').onsubmit = async event => {
+  event.preventDefault();
+  const cliente_id = $('historyClient').value;
+  const monto = $('fortunaAmount').valueAsNumber;
+  const button = event.currentTarget.querySelector('button');
+  if (current?.rol !== 'admin' || !cliente_id || button.disabled) return;
+  if (!Number.isSafeInteger(monto) || monto < 0) {
+    $('notice').textContent = 'Ingresá un saldo entero de 0 Gs. o más.';
+    return;
+  }
+  button.disabled = true;
+  try {
+    await api('saldos_verificados_fortuna', {
+      method: 'POST',
+      headers: {Prefer: 'return=minimal'},
+      body: JSON.stringify({cliente_id, monto})
+    });
+    if ($('historyClient').value === cliente_id) $('fortunaBalanceForm').reset();
+    $('notice').textContent = 'Saldo verificado registrado.';
+    await loadFortunaBalance();
+  } catch (error) {
+    $('notice').textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
 
 function renderRoute() {
   const route = !current ? '#/ingresar' : current.rol === 'admin' ? '#/admin' : '#/portal';
@@ -48,6 +102,9 @@ function clearSession(message = '') {
   $('request').reset();
   $('historyClient').replaceChildren();
   $('balance').textContent = '';
+  $('fortunaBalanceForm').reset();
+  $('fortunaBalanceForm').hidden = true;
+  $('fortunaBalance').textContent = '';
   renderRoute();
   $('msg').textContent = message;
 }
@@ -125,7 +182,7 @@ $('exit').onclick = async () => {
 };
 
 async function api(path,options={}){const session=token;if(!session)throw Error('Ingresá nuevamente.');const r=await fetch(url+'/rest/v1/'+path,{...options,headers:{apikey:key,Authorization:'Bearer '+session,'Content-Type':'application/json',...(options.headers||{})}});if(session!==token)throw Error('La sesión cambió.');if(r.status===401){clearSession('La sesión venció. Ingresá nuevamente.');throw Error('Ingresá nuevamente.');}if(!r.ok)throw Error('Operación no disponible ('+r.status+'). Revisá los permisos.');const body=await r.text();return body.trim()?JSON.parse(body):null;}
-async function loadRequests(){const session=token;try{const filtro=$('historyClient').value;
+async function loadRequests(){const session=token;void loadFortunaBalance();try{const filtro=$('historyClient').value;
 const rows=[];
 let cursor='';
 while(session===token){
