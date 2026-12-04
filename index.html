@@ -1,5 +1,5 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistema Central EAS</title><style>body{margin:0;background:#101010;color:#f7f0df;font:16px Arial}header{text-align:center;padding:24px;background:#090909;border-bottom:1px solid #80652c;color:#e7c46e}main{max-width:600px;margin:20px auto;padding:14px}section{background:#1c1c1c;border:1px solid #59451e;border-radius:14px;padding:20px}label{display:block;margin:14px 0 6px;color:#e7c46e}input{width:100%;box-sizing:border-box;padding:14px;background:#101010;color:white;border:1px solid #65532e;border-radius:8px}button{padding:14px;margin-top:15px;border:0;border-radius:8px;background:#d8b45e;color:#17120a;font-weight:bold}h2{color:#e7c46e}p{line-height:1.5} [hidden]{display:none!important}select{width:100%;padding:12px;background:#101010;color:white;border:1px solid #65532e;border-radius:8px}#requests section{margin-top:12px;padding:12px}#requests button{margin-right:8px}button:disabled{opacity:.5}</style><header><b>✦ MUNDO SERVICIO DIGITAL ✦</b><h1>SISTEMA CENTRAL EAS</h1><small>VERSIÓN 4 · AVISOS DE PRUEBA</small></header><main><section id="login"><h2 id="loginHeading">Ingresar</h2><form id="form"><label for="email">Correo electrónico</label><input id="email" type="email" required autocomplete="username"><label for="pass">Contraseña</label><input id="pass" type="password" required autocomplete="current-password"><button id="go">Ingresar</button></form><p id="msg" role="status"></p></section><section id="portal" hidden><h2 id="heading"></h2><p id="welcome"></p><div id="profiles"></div><hr><form id="request" hidden><label for="kind">Tipo de solicitud simulada</label><select id="kind"><option>Carga</option><option>Retiro</option></select><label for="monto">Monto de prueba en guaraníes</label><input id="monto" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" required><label for="detail">Detalle ficticio (sin datos personales)</label><input id="detail" required maxlength="200"><label for="receipt">Imagen ficticia (opcional, máximo 5 MB)</label><input id="receipt" type="file" accept="image/jpeg,image/png,image/webp"><button>Registrar prueba</button></form><h2>Saldo de prueba</h2><div id="clientFilter" hidden><label for="historyClient">Cliente</label><select id="historyClient"></select></div><p id="balance" role="status"></p><h2>Historial de solicitudes</h2><p id="liveStatus" role="status">Conectando avisos…</p><button id="sound" type="button">Activar sonido de prueba</button><p id="alerts" role="alert" style="color:#e7c46e"></p><button id="refresh">Actualizar lista</button><p id="notice" role="status"></p><div id="requests"></div><button id="exit">Salir</button></section><p>Versión de prueba: no procesa pagos, guarda imágenes ficticias de forma privada y muestra avisos solo mientras el panel está abierto. No usar dinero ni datos reales.</p></main><script>
-const url='https://uepryvktxqqefgccoimu.supabase.co',key='sb_publishable_JdgF_uW_ZZ8pzO1sR5M1Mw_J6XLg_WP';
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistema Central EAS</title><style>body{margin:0;background:#101010;color:#f7f0df;font:16px Arial}header{text-align:center;padding:24px;background:#090909;border-bottom:1px solid #80652c;color:#e7c46e}main{max-width:600px;margin:20px auto;padding:14px}section{background:#1c1c1c;border:1px solid #59451e;border-radius:14px;padding:20px}label{display:block;margin:14px 0 6px;color:#e7c46e}input{width:100%;box-sizing:border-box;padding:14px;background:#101010;color:white;border:1px solid #65532e;border-radius:8px}button{padding:14px;margin-top:15px;border:0;border-radius:8px;background:#d8b45e;color:#17120a;font-weight:bold}h2{color:#e7c46e}p{line-height:1.5} [hidden]{display:none!important}select{width:100%;padding:12px;background:#101010;color:white;border:1px solid #65532e;border-radius:8px}#requests section{margin-top:12px;padding:12px}#requests button{margin-right:8px}button:disabled{opacity:.5}</style><header><b>✦ MUNDO SERVICIO DIGITAL ✦</b><h1>SISTEMA CENTRAL EAS</h1><small>VERSIÓN 4 · AVISOS DE PRUEBA</small></header><main><section id="login"><h2 id="loginHeading">Ingresar</h2><form id="form"><label for="usuario">Usuario</label><input id="usuario" required autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]+" maxlength="40"><label for="pass">Contraseña</label><input id="pass" type="password" required autocomplete="current-password"><button id="go">Ingresar</button></form><p id="msg" role="status"></p></section><section id="portal" hidden><h2 id="heading"></h2><p id="welcome"></p><div id="profiles"></div><hr><form id="request" hidden><label for="kind">Tipo de solicitud</label><select id="kind"><option>Carga</option><option>Retiro</option></select><label for="monto">Monto en guaraníes</label><input id="monto" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" required><label for="detail">Detalle de la solicitud</label><input id="detail" required maxlength="200"><label for="receipt">Comprobante (opcional, máximo 5 MB)</label><input id="receipt" type="file" accept="image/jpeg,image/png,image/webp"><button>Registrar solicitud</button></form><h2>Movimientos registrados en EAS</h2><div id="clientFilter" hidden><label for="historyClient">Cliente</label><select id="historyClient"></select></div><p id="balance" role="status"></p><h2>Historial de solicitudes</h2><p id="liveStatus" role="status">Conectando avisos…</p><button id="sound" type="button">Activar sonido</button><p id="alerts" role="alert" style="color:#e7c46e"></p><button id="refresh">Actualizar lista</button><p id="notice" role="status"></p><div id="requests"></div><button id="exit">Salir</button></section><p>Piloto manual de Fortuna. Consultá el saldo disponible en Fortuna. Procesá cada operación allí antes de aprobarla en EAS.</p></main><script>
+const url='https://pylnuumggtdsynrerncj.supabase.co',key='sb_publishable_2br7VtIcnFB81PYovaCBMQ_o7UNLgHH';
 const $ = id => document.getElementById(id);
 const entrada = new URLSearchParams(location.search).get('acceso');
 const rolRequerido = entrada === 'admin' ? 'admin' : entrada === 'cliente' ? 'cliente' : null;
@@ -36,7 +36,6 @@ function renderRoute() {
   $('portal').hidden = !current;
   $('request').hidden = current?.rol !== 'cliente';
   $('clientFilter').hidden = current?.rol !== 'admin';
-  pushButton.hidden = current?.rol !== 'admin';
 }
 
 function clearSession(message = '') {
@@ -49,7 +48,6 @@ function clearSession(message = '') {
   $('request').reset();
   $('historyClient').replaceChildren();
   $('balance').textContent = '';
-  pushButton.textContent = 'Activar notificaciones';
   renderRoute();
   $('msg').textContent = message;
 }
@@ -60,15 +58,17 @@ $('form').onsubmit = async event => {
   $('go').disabled = true;
   $('msg').textContent = 'Conectando…';
   try {
+    const usuario = $('usuario').value.trim().toLowerCase();
+    if (!/^[a-z0-9_]{1,40}$/.test(usuario)) throw Error('Ingresá tu nombre de usuario de EAS.');
     const response = await fetch(url + '/auth/v1/token?grant_type=password', {
       method: 'POST',
       headers: {apikey: key, 'Content-Type': 'application/json'},
-      body: JSON.stringify({email: $('email').value.trim(), password: $('pass').value})
+      body: JSON.stringify({email: usuario + '@piloto-fortuna.example.com', password: $('pass').value})
     });
     const session = await response.json();
     if (!response.ok || !session.access_token || !session.user?.id ||
         !Number.isFinite(session.expires_in) || session.expires_in <= 0) {
-      throw Error('No se pudo iniciar sesión. Revisá el correo y la contraseña.');
+      throw Error('No se pudo iniciar sesión. Revisá el usuario y la contraseña.');
     }
     const deadline = Date.now() + session.expires_in * 1000;
     const profileResponse = await fetch(url + '/rest/v1/perfiles?select=id,nombre,rol', {
@@ -129,14 +129,14 @@ async function loadRequests(){const session=token;try{const filtro=$('historyCli
 const rows=[];
 let cursor='';
 while(session===token){
-  const page=await api('solicitudes_prueba?select=id,cliente_id,detalle,estado,comprobante,monto::text,tipo,creado_en&order=id.asc&limit=100'+(cursor?'&id=gt.'+encodeURIComponent(cursor):'')+(filtro?'&cliente_id=eq.'+encodeURIComponent(filtro):''));
+  const page=await api('solicitudes?select=id,cliente_id,detalle,estado,comprobante,monto::text,tipo,creado_en&order=id.asc&limit=100'+(cursor?'&id=gt.'+encodeURIComponent(cursor):'')+(filtro?'&cliente_id=eq.'+encodeURIComponent(filtro):''));
   if(!page.length)break;
   rows.push(...page);
   cursor=page.at(-1).id;
 }
 if(session!==token||filtro!==$('historyClient').value)return;
 rows.sort((a,b)=>b.creado_en.localeCompare(a.creado_en));
-$('balance').textContent=(current.rol==='admin'&&!filtro?'Saldo total de clientes: ':'Saldo: ')+guaranies.format(saldoAprobado(rows))+' Gs. · Según solicitudes aprobadas con monto registrado.';$('requests').replaceChildren();for(const r of rows){const box=document.createElement('section');const p=document.createElement('p');p.textContent=r.detalle+' — '+r.estado;
+$('balance').textContent=(current.rol==='admin'&&!filtro?'Neto de todos los clientes: ':'Neto registrado: ')+guaranies.format(saldoAprobado(rows))+' Gs. · Según solicitudes aprobadas con monto registrado.';$('requests').replaceChildren();for(const r of rows){const box=document.createElement('section');const p=document.createElement('p');p.textContent=(r.tipo==='carga'?'Carga':'Retiro')+' — '+r.estado+(r.detalle?' · '+r.detalle:'');
 box.append(p);
 const amount=document.createElement('p');
 amount.textContent=r.monto==null?'Monto sin registrar':'Monto: '+guaranies.format(BigInt(r.monto))+' Gs.';
@@ -144,88 +144,21 @@ box.append(amount);
 const fecha=document.createElement('p');
 fecha.textContent=fechaSolicitud.format(new Date(r.creado_en));
 box.append(fecha);
-if(r.comprobante){const view=document.createElement('button');view.textContent='Ver comprobante de prueba';view.onclick=async()=>{view.disabled=true;try{const session=token;const res=await fetch(url+'/storage/v1/object/authenticated/comprobantes-prueba/'+r.comprobante.split('/').map(encodeURIComponent).join('/'),{headers:{apikey:key,Authorization:'Bearer '+session}});if(!res.ok)throw Error('No se pudo abrir la imagen ('+res.status+').');const blob=await res.blob();if(session!==token)return;const img=document.createElement('img');img.style.cssText='display:block;max-width:100%;margin-top:10px';img.alt='Comprobante ficticio';const local=URL.createObjectURL(blob);img.onload=img.onerror=()=>URL.revokeObjectURL(local);img.src=local;box.append(img);view.remove();}catch(e){$('notice').textContent=e.message;view.disabled=false;}};box.append(view);}if(current?.rol==='admin'&&String(r.estado).toLowerCase()==='pendiente'){for(const estado of ['aprobada','rechazada']){const b=document.createElement('button');b.textContent=estado==='aprobada'?'Aprobar prueba':'Rechazar prueba';b.onclick=async()=>{b.disabled=true;try{const result=await api('solicitudes_prueba?id=eq.'+encodeURIComponent(r.id)+'&estado=eq.'+encodeURIComponent(r.estado),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({estado})});$('notice').textContent=result?.length===1?'Estado actualizado.':'No se modificó la solicitud.';await loadRequests();}catch(e){$('notice').textContent=e.message;}finally{b.disabled=false;}};box.append(b);}}$('requests').append(box);}if(!rows.length)$('requests').textContent='No hay solicitudes visibles.';}catch(e){$('notice').textContent=e.message;}}
+if(r.comprobante){const view=document.createElement('button');view.textContent='Ver comprobante';view.onclick=async()=>{view.disabled=true;try{const session=token;const res=await fetch(url+'/storage/v1/object/authenticated/comprobantes-fortuna/'+r.comprobante.split('/').map(encodeURIComponent).join('/'),{headers:{apikey:key,Authorization:'Bearer '+session}});if(!res.ok)throw Error('No se pudo abrir la imagen ('+res.status+').');const blob=await res.blob();if(session!==token)return;const img=document.createElement('img');img.style.cssText='display:block;max-width:100%;margin-top:10px';img.alt='Comprobante';const local=URL.createObjectURL(blob);img.onload=img.onerror=()=>URL.revokeObjectURL(local);img.src=local;box.append(img);view.remove();}catch(e){$('notice').textContent=e.message;view.disabled=false;}};box.append(view);}if(current?.rol==='admin'&&String(r.estado).toLowerCase()==='pendiente'){for(const estado of ['aprobada','rechazada']){const b=document.createElement('button');b.textContent=estado==='aprobada'?'Aprobar':'Rechazar';b.onclick=async()=>{b.disabled=true;try{const result=await api('solicitudes?id=eq.'+encodeURIComponent(r.id)+'&estado=eq.'+encodeURIComponent(r.estado),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({estado})});$('notice').textContent=result?.length===1?'Estado actualizado.':'No se modificó la solicitud.';await loadRequests();}catch(e){$('notice').textContent=e.message;}finally{b.disabled=false;}};box.append(b);}}$('requests').append(box);}if(!rows.length)$('requests').textContent='No hay solicitudes visibles.';}catch(e){$('notice').textContent=e.message;}}
 $('refresh').onclick=()=>{$('notice').textContent='';loadRequests();};
 $('request').onsubmit=async e=>{e.preventDefault();if(current?.rol!=='cliente')return;const session=token;const b=e.target.querySelector('button');b.disabled=true;try{
 const monto=$('monto').valueAsNumber;
-if(!Number.isSafeInteger(monto)||monto<1)throw Error('Ingresá un monto entero positivo en guaraníes.');
-const file=$('receipt').files[0];let comprobante=null;if(file){const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type];if(!ext||file.size>5242880||!file.size)throw Error('Elegí una imagen JPG, PNG o WEBP de hasta 5 MB.');comprobante=current.id+'/'+crypto.randomUUID()+'.'+ext;const upload=await fetch(url+'/storage/v1/object/comprobantes-prueba/'+comprobante,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+token,'Content-Type':file.type,'x-upsert':'false'},body:file});if(!upload.ok)throw Error('No se pudo subir la imagen ('+upload.status+').');}if(session!==token)return;await api('solicitudes_prueba',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({cliente_id:current.id,detalle:$('kind').value+' (simulación): '+$('detail').value.trim(),estado:'pendiente',comprobante,monto})});$('detail').value='';$('monto').value='';$('receipt').value='';$('notice').textContent='Solicitud de prueba registrada.';await loadRequests();}catch(e){$('notice').textContent=e.message;}finally{b.disabled=false;}};
+const tipo=$('kind').value.toLowerCase();
+const limite=tipo==='carga'?5000:50000;
+if(!Number.isSafeInteger(monto)||monto<1||monto>limite)throw Error('Ingresá un monto entre 1 y '+guaranies.format(limite)+' Gs.');
+const file=$('receipt').files[0];let comprobante=null;if(file){const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type];if(!ext||file.size>5242880||!file.size)throw Error('Elegí una imagen JPG, PNG o WEBP de hasta 5 MB.');comprobante=current.id+'/'+crypto.randomUUID()+'.'+ext;const upload=await fetch(url+'/storage/v1/object/comprobantes-fortuna/'+comprobante,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+token,'Content-Type':file.type,'x-upsert':'false'},body:file});if(!upload.ok)throw Error('No se pudo subir la imagen ('+upload.status+').');}if(session!==token)return;await api('solicitudes',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({cliente_id:current.id,tipo,detalle:$('detail').value.trim(),comprobante,monto})});$('detail').value='';$('monto').value='';$('receipt').value='';$('notice').textContent='Solicitud registrada.';await loadRequests();}catch(e){$('notice').textContent=e.message;}finally{b.disabled=false;}};
 
 let watchTimer=null, snapshot=null, audio=null, watching=false, watchGeneration=0;
 function stopWatch(){watchGeneration++;clearInterval(watchTimer);watchTimer=null;snapshot=null;watching=false;$('alerts').textContent='';$('liveStatus').textContent='Avisos desconectados';}
 function beep(){if(!audio||audio.state!=='running')return;try{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=660;g.gain.value=.12;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.22);}catch{}}
 $('sound').onclick=async()=>{try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume();beep();$('sound').textContent='Sonido activado';}catch{$('alerts').textContent='El navegador no permite activar el sonido.';}};
-function startWatch(){stopWatch();const generation=watchGeneration;const session=token;const tick=async()=>{if(watching||!session||session!==token||generation!==watchGeneration)return;watching=true;try{const rows=await api('solicitudes_prueba?select=id,estado');if(session!==token||generation!==watchGeneration)return;const next=new Map(rows.map(r=>[r.id,r.estado]));if(snapshot){let count=0;for(const [id,state] of next){if(current.rol==='admin'&&!snapshot.has(id)&&state==='pendiente')count++;if(current.rol!=='admin'&&snapshot.has(id)&&snapshot.get(id)!==state)count++;}if(count){$('alerts').textContent=current.rol==='admin'?'Nueva solicitud de prueba: '+count:'Tu solicitud de prueba cambió de estado.';beep();await loadRequests();}else if(next.size!==snapshot.size||[...next].some(([id,state])=>snapshot.get(id)!==state)){await loadRequests();}}if(session!==token||generation!==watchGeneration)return;snapshot=next;$('liveStatus').textContent='Avisos activos · revisión cada 10 segundos';}catch(e){if(session===token&&generation===watchGeneration)$('liveStatus').textContent='Avisos interrumpidos: '+e.message;}finally{if(generation===watchGeneration)watching=false;}};tick();watchTimer=setInterval(tick,10000);}
-const pushButton = document.createElement('button');
-pushButton.textContent = 'Activar notificaciones';
-$('sound').after(pushButton);
-
-const vapidKey = 'BFvPSr499cQigfKpMZYSlGS8m0pUZkjAQsBHWni-YiWQCzfgetRTIAc7eExuFDdAl5MGH-axG0TmkXZtX2vcDh0';
-
-pushButton.onclick = async () => {
-  pushButton.disabled = true;
-
-  try {
-    const session = token;
-    const administrator = current;
-    if (administrator?.rol !== 'admin') {
-      throw Error('Disponible para administradores.');
-    }
-
-    if (!('serviceWorker' in navigator) ||
-        !('PushManager' in window)) {
-      throw Error('Navegador no compatible.');
-    }
-
-    const permission = await Notification.requestPermission();
-
-    if (permission !== 'granted') {
-      throw Error('Permiso no concedido.');
-    }
-
-    await navigator.serviceWorker.register('./sw.js');
-
-    const reg = await navigator.serviceWorker.ready;
-
-    const base64 = vapidKey.replace(/-/g, '+').replace(/_/g, '/');
-    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
-    const bytes = Uint8Array.from(atob(padded), c => c.charCodeAt(0));
-
-    let sub = await reg.pushManager.getSubscription();
-
-    if (!sub) {
-      sub = await reg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: bytes
-      });
-    }
-
-    if (session !== token) return;
-    await api('push_subscriptions?on_conflict=user_id,endpoint', {
-      method: 'POST',
-      headers: {
-        Prefer: 'resolution=merge-duplicates,return=minimal'
-      },
-      body: JSON.stringify({
-        user_id: administrator.id,
-        endpoint: sub.endpoint,
-        subscription: sub.toJSON()
-      })
-    });
-
-    pushButton.textContent = 'Notificaciones registradas';
-    $('alerts').textContent = 'Dispositivo registrado correctamente.';
-
-  } catch (e) {
-    $('alerts').textContent = e.message;
-  } finally {
-    pushButton.disabled = false;
-  }
-};
-
-document.querySelector('header small').textContent =
-  'VERSION 5 - NOTIFICACIONES DE PRUEBA';
-
+function startWatch(){stopWatch();const generation=watchGeneration;const session=token;const tick=async()=>{if(watching||!session||session!==token||generation!==watchGeneration)return;watching=true;try{const rows=await api('solicitudes?select=id,estado');if(session!==token||generation!==watchGeneration)return;const next=new Map(rows.map(r=>[r.id,r.estado]));if(snapshot){let count=0;for(const [id,state] of next){if(current.rol==='admin'&&!snapshot.has(id)&&state==='pendiente')count++;if(current.rol!=='admin'&&snapshot.has(id)&&snapshot.get(id)!==state)count++;}if(count){$('alerts').textContent=current.rol==='admin'?'Nueva solicitud: '+count:'Tu solicitud cambió de estado.';beep();await loadRequests();}else if(next.size!==snapshot.size||[...next].some(([id,state])=>snapshot.get(id)!==state)){await loadRequests();}}if(session!==token||generation!==watchGeneration)return;snapshot=next;$('liveStatus').textContent='Avisos activos · revisión cada 10 segundos';}catch(e){if(session===token&&generation===watchGeneration)$('liveStatus').textContent='Avisos interrumpidos: '+e.message;}finally{if(generation===watchGeneration)watching=false;}};tick();watchTimer=setInterval(tick,10000);}
+document.querySelector('header small').textContent = 'PILOTO MANUAL · FORTUNA';
 window.addEventListener('hashchange', renderRoute);
 renderRoute();
 </script></html>
